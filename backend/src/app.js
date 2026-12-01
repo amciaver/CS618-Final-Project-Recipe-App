@@ -3,6 +3,8 @@ import { postsRoutes } from './routes/posts.js'
 import { userRoutes } from './routes/users.js'
 import bodyParser from 'body-parser'
 import cors from 'cors'
+import { createServer } from 'node:http'
+import { Server } from 'socket.io'
 import { eventRoutes } from './routes/events.js'
 import { ApolloServer } from '@apollo/server'
 import { expressMiddleware } from '@apollo/server/express4'
@@ -16,6 +18,21 @@ const apolloServer = new ApolloServer({
 const app = express()
 app.use(bodyParser.json())
 app.use(cors())
+
+const server = createServer(app)
+const io = new Server(server, {
+  cors: {
+    origin: '*',
+  },
+})
+io.on('connection', (socket) => {
+  console.log('user connected:', socket.id)
+  socket.on('disconnect', () => {
+    console.log('user disconnected:', socket.id)
+  })
+})
+export { server as app }
+
 apolloServer.start().then(() =>
   app.use(
     '/graphql',
@@ -33,4 +50,3 @@ eventRoutes(app)
 app.get('/', (req, res) => {
   res.send('Hello from Express Nodemon!')
 })
-export { app }
