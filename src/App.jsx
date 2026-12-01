@@ -1,26 +1,36 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { AuthContextProvider } from './contexts/AuthContext.jsx'
 import PropTypes from 'prop-types'
-const queryClient = new QueryClient()
 import { ApolloProvider } from '@apollo/client/react/index.js'
 import { ApolloClient, InMemoryCache } from '@apollo/client/core/index.js'
 import { HelmetProvider } from 'react-helmet-async'
 import { io } from 'socket.io-client'
 
-const socket = io(import.meta.env.VITE_SOCKET_HOST)
+const queryClient = new QueryClient()
 
 const apolloClient = new ApolloClient({
   uri: import.meta.env.VITE_GRAPHQL_URL,
   cache: new InMemoryCache(),
 })
 
-socket.on('connect', () => {
-  console.log('connected to socket.io as', socket.id)
-  socket.emit('chat.message', 'hello from client')
-})
-socket.on('connect_error', (err) => {
-  console.error('socket.io connect error:', err)
-})
+if (typeof window !== 'undefined') {
+  //is this block needed?
+  const socket = io(import.meta.env.VITE_SOCKET_HOST)
+
+  socket.on('connect', () => {
+    console.log('connected to socket.io as', socket.id)
+    socket.emit(
+      'chat.message',
+      new URLSearchParams(window.location.search).get('mymsg'),
+    )
+  })
+  socket.on('connect_error', (err) => {
+    console.error('socket.io connect error:', err)
+  })
+  socket.on('chat.message', (msg) => {
+    console.log(`${msg.username}: ${msg.message}`)
+  })
+}
 
 export function App({ children }) {
   return (
