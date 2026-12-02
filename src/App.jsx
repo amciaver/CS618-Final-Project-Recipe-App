@@ -14,8 +14,11 @@ const apolloClient = new ApolloClient({
 })
 
 if (typeof window !== 'undefined') {
-  //is this block needed?
-  const socket = io(import.meta.env.VITE_SOCKET_HOST)
+  const socket = io(import.meta.env.VITE_SOCKET_HOST, {
+    auth: {
+      token: new URLSearchParams(window.location.search).get('token'),
+    },
+  })
 
   socket.on('connect', () => {
     console.log('connected to socket.io as', socket.id)
