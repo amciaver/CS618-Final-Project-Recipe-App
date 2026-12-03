@@ -5,6 +5,7 @@ export function ChatRoom() {
   const { messages, sendMessage } = useChat()
   return (
     <div>
+      <h2>Notifications</h2>
       {messages.map((message, index) => (
         <ChatMessage key={index} {...message} />
       ))}
