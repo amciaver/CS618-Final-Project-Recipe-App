@@ -28,6 +28,7 @@ const io = new Server(server, {
 })
 
 handleSocket(io)
+app.set('io', io)
 
 export { server as app }
 

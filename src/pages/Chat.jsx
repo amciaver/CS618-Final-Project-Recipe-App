@@ -14,6 +14,7 @@ export function Chat() {
       <br />
       <hr />
       <br />
+
       {status === 'connected' && <ChatRoom />}
     </div>
   )

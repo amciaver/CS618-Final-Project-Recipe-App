@@ -43,7 +43,8 @@ export function postsRoutes(app) {
   })
   app.post('/api/v1/posts', requireAuth, async (req, res) => {
     try {
-      const post = await createPost(req.auth.sub, req.body)
+      const io = req.app.get('io')
+      const post = await createPost(req.auth.sub, req.body, io)
       return res.json(post)
     } catch (err) {
       console.error('error creating post', err)

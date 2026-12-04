@@ -1,10 +1,12 @@
 import { Post } from '../db/models/post.js'
 import { User } from '../db/models/user.js'
 import { getTotalLikes } from './events.js'
+import { createMessage } from './messages.js'
 
 export async function createPost(
   userId,
   { title, contents, tags, ingredients, imageUrl },
+  io,
 ) {
   const post = new Post({
     title,
@@ -14,7 +16,22 @@ export async function createPost(
     ingredients,
     imageUrl,
   })
-  return await post.save()
+  const savedPost = await post.save()
+
+  const author = await User.findById(userId).select('username')
+  const username = author?.username ?? 'Someone'
+
+  await createMessage(
+    {
+      username,
+      message: `Added a new recipe: ${savedPost.title}`,
+      postId: savedPost._id.toString(),
+      title: savedPost.title,
+    },
+    io,
+  )
+
+  return savedPost
 }
 
 async function listPosts(
