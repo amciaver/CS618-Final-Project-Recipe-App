@@ -26,6 +26,7 @@ export function App({ children }) {
     </HelmetProvider>
   )
 }
+
 App.propTypes = {
   children: PropTypes.element.isRequired,
 }

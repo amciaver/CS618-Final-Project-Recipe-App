@@ -29,7 +29,7 @@ export const mutationResolver = {
     createPost: async (
       parent,
       { title, contents, tags, ingredients, imageUrl },
-      { auth },
+      { auth, io },
     ) => {
       if (!auth) {
         throw new GraphQLError(
@@ -42,13 +42,11 @@ export const mutationResolver = {
         )
       }
 
-      return await createPost(auth.sub, {
-        title,
-        contents,
-        tags,
-        ingredients,
-        imageUrl,
-      })
+      return await createPost(
+        auth.sub,
+        { title, contents, tags, ingredients, imageUrl },
+        io,
+      )
     },
   },
 }

@@ -7,11 +7,14 @@ import { GET_POSTS, GET_POSTS_BY_AUTHOR } from '../api/graphql/posts.js'
 import { Helmet } from 'react-helmet-async'
 import { useState } from 'react'
 import { Chat } from '../pages/Chat.jsx'
+import { NotificationPopup } from '../components/NotificationPopup.jsx'
+import { usePostNotification } from '../hooks/usePostNotification.js'
 
 export function Blog() {
   const [author, setAuthor] = useState('')
   const [sortBy, setSortBy] = useState('createdAt')
   const [sortOrder, setSortOrder] = useState('descending')
+  const { notification, clearNotification } = usePostNotification()
 
   const postsQuery = useGraphQLQuery(author ? GET_POSTS_BY_AUTHOR : GET_POSTS, {
     variables: { author, options: { sortBy, sortOrder } },
@@ -25,6 +28,10 @@ export function Blog() {
         <meta name='description' content='A blog full of recipes.' />
       </Helmet>
       <Chat />
+      <NotificationPopup
+        notification={notification}
+        onClose={clearNotification}
+      />
       <br />
       <hr />
       <CreatePost />

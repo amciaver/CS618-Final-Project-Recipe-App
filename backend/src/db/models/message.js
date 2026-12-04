@@ -4,7 +4,6 @@ const messageSchema = new Schema({
   message: { type: String, required: true },
   sent: {
     type: Date,
-    expires: 24 * 60 * 60,
     default: Date.now,
     required: true,
   },

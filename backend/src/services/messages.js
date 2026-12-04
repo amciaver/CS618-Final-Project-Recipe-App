@@ -7,6 +7,7 @@ export async function createMessage(
   const messageDoc = new Message({ username, message })
   const savedMessage = await messageDoc.save()
 
+  console.log('createMessage called, io present:', Boolean(io))
   if (io) {
     io.emit('post.created', {
       username: savedMessage.username,
