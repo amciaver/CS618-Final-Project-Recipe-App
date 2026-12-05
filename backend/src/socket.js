@@ -22,7 +22,7 @@ export function handleSocket(io) {
   })
   io.on('connection', async (socket) => {
     console.log('user connected:', socket.id)
-    const messages = await getMessagesByRoom(socket.user.username)
+    const messages = await getMessagesByRoom()
     messages.forEach(({ username, message }) =>
       socket.emit('chat.message', { username, message, replayed: true }),
     )
@@ -38,6 +38,7 @@ export function handleSocket(io) {
       })
       createMessage({ username: socket.user.username, message })
     })
+
     socket.on('user.info', async (socketId, callback) => {
       const sockets = await io.in(socketId).fetchSockets()
       if (sockets.length === 0) return callback(null)

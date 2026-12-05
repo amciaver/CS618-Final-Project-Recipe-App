@@ -42,6 +42,7 @@ export function CreatePost() {
   return (
     <form onSubmit={handleSubmit}>
       <div>
+        <h3>Create a Post</h3>
         <label htmlFor='create-title'>Title: </label>
         <input
           type='text'
